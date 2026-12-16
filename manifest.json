@@ -1,0 +1,16 @@
+{
+  "name": "26字母7天探险岛 · Little Star ABC Adventure",
+  "short_name": "ABC探险岛",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#9BE7FF",
+  "theme_color": "#9BE7FF",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23FF6B6B'/><text x='50' y='68' font-size='56' text-anchor='middle'>🌟</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
