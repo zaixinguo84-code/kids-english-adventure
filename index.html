@@ -12,10 +12,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- 礼花庆祝画布 -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- 顶部可爱导航栏 -->
   <header class="top-bar">
     <div class="top-left">
       <button id="btn-back-map" class="pill-btn btn-yellow hidden" aria-label="返回7天地图">
@@ -36,31 +34,25 @@
         <span id="top-mascot-emoji" class="btn-icon">🐻</span>
         <span class="btn-text hide-sm">换伙伴</span>
       </button>
-
       <button id="btn-stickers" class="pill-btn btn-purple" title="我的贴纸册">
         <span class="btn-icon">📒</span>
         <span class="btn-text hide-sm">贴纸册</span>
       </button>
-
       <div class="star-counter" title="已获得的小星星">
         <span class="star-spin">⭐</span>
         <span id="total-stars">0</span>
       </div>
-
       <button id="btn-voice-switch" class="pill-btn btn-orange" title="试听标准美音">
         <span class="btn-icon">🎙️</span>
         <span class="btn-text hide-sm">试听</span>
       </button>
-
       <button id="btn-speed" class="pill-btn btn-blue" title="切换语速">
         <span id="speed-icon" class="btn-icon">🐇</span>
         <span id="speed-label" class="btn-text hide-sm">标准</span>
       </button>
-
       <button id="btn-mute" class="pill-btn btn-green" title="声音开关">
         <span id="mute-icon" class="btn-icon">🔊</span>
       </button>
-
       <button id="btn-parent" class="pill-btn btn-slate" title="家长中心（需解锁）">
         <span class="btn-icon">🔒</span>
         <span class="btn-text hide-sm">家长</span>
@@ -68,7 +60,6 @@
     </div>
   </header>
 
-  <!-- 视图 1：7天路线探索冒险地图 -->
   <main id="view-map" class="view-map">
     <div class="sky-decor" aria-hidden="true">
       <div class="sun-buddy">☀️</div>
@@ -103,17 +94,14 @@
         <path id="path-base" class="route-path-base" d="" fill="none" />
         <path id="path-progress" class="route-path-progress" d="" fill="none" />
       </svg>
-
       <div id="map-mascot" class="map-mascot" aria-hidden="true">
         <div class="mascot-body">🐻</div>
         <div class="mascot-shadow"></div>
       </div>
-
       <div id="stations-layer" class="stations-layer"></div>
     </div>
   </main>
 
-  <!-- 视图 2：每日字母乐园（8 大自然拼读与互动游戏） -->
   <section id="view-station" class="view-station hidden">
     <div class="station-header">
       <div class="station-title-pill" id="station-title-pill">
@@ -123,19 +111,15 @@
           <div id="station-title-zh" class="station-head-zh">第1天 · 启程果园</div>
         </div>
       </div>
-
       <button id="btn-replay-zh-guide" class="pill-btn btn-yellow" title="重听中文玩法指引">
         <span class="btn-icon">🗣️</span>
         <span>听玩法</span>
       </button>
     </div>
-
     <nav class="game-tabs" id="game-tabs" aria-label="游戏模式选择"></nav>
-
     <div class="game-stage" id="game-stage"></div>
   </section>
 
-  <!-- 弹窗 1：过关大庆祝（按真实正确率评 1-3 星） -->
   <div id="modal-victory" class="modal-overlay hidden">
     <div class="modal-card victory-card">
       <div class="victory-crown">👑</div>
@@ -144,17 +128,12 @@
       <p class="victory-sub" id="victory-sub">你赢得了闪亮的小星星！</p>
       <div class="victory-reward" id="victory-reward"></div>
       <div class="victory-actions">
-        <button id="btn-next-game" class="big-cta-btn btn-green">
-          <span>🎮</span><span>玩下一个游戏</span>
-        </button>
-        <button id="btn-victory-map" class="big-cta-btn btn-yellow">
-          <span>🗺️</span><span>回7天地图</span>
-        </button>
+        <button id="btn-next-game" class="big-cta-btn btn-green"><span>🎮</span><span>玩下一个游戏</span></button>
+        <button id="btn-victory-map" class="big-cta-btn btn-yellow"><span>🗺️</span><span>回7天地图</span></button>
       </div>
     </div>
   </div>
 
-  <!-- 弹窗 2：我的贴纸册 -->
   <div id="modal-stickers" class="modal-overlay hidden">
     <div class="modal-card stickers-card">
       <button class="modal-close" id="btn-close-stickers" aria-label="关闭">✕</button>
@@ -164,7 +143,6 @@
     </div>
   </div>
 
-  <!-- 弹窗 3：选择小伙伴 -->
   <div id="modal-mascot" class="modal-overlay hidden">
     <div class="modal-card mascot-card">
       <button class="modal-close" id="btn-close-mascot" aria-label="关闭">✕</button>
@@ -173,7 +151,6 @@
     </div>
   </div>
 
-  <!-- 弹窗 4：家长锁（算术验证） -->
   <div id="modal-parent-lock" class="modal-overlay hidden">
     <div class="modal-card lock-card">
       <button class="modal-close" id="btn-close-lock" aria-label="关闭">✕</button>
@@ -184,25 +161,21 @@
     </div>
   </div>
 
-  <!-- 弹窗 5：家长中心（学习报告 + 设置 + 每日陪伴指导卡） -->
   <div id="modal-parent-center" class="modal-overlay hidden">
     <div class="modal-card parent-card">
       <button class="modal-close" id="btn-close-parent" aria-label="关闭">✕</button>
       <h2 class="modal-heading">👨‍👩‍👧 家长中心 · 学习报告与设置</h2>
-
       <div class="parent-tabs">
         <button class="ptab-btn active" data-ptab="report">📊 掌握报告</button>
         <button class="ptab-btn" data-ptab="settings">⚙️ 教学设置</button>
         <button class="ptab-btn" data-ptab="tips">💡 陪伴指导</button>
       </div>
-
       <div id="parent-panel-report" class="parent-panel"></div>
       <div id="parent-panel-settings" class="parent-panel hidden"></div>
       <div id="parent-panel-tips" class="parent-panel hidden"></div>
     </div>
   </div>
 
-  <!-- 弹窗 6：护眼休息提醒 -->
   <div id="modal-eye-rest" class="modal-overlay hidden">
     <div class="modal-card eye-card">
       <div class="eye-emoji">🌳👀🌿</div>
@@ -216,5 +189,10 @@
   <script src="data.js"></script>
   <script src="audio_engine.js"></script>
   <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
 </body>
 </html>
